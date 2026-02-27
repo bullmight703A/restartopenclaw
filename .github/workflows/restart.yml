@@ -1,0 +1,21 @@
+name: Restart Openclaw Gateway
+
+# This allows you to trigger the workflow manually from GitHub (Web or Mobile App)
+on: 
+  workflow_dispatch:
+
+jobs:
+  restart-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH into Gateway and Restart Service
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.GATEWAY_HOST }}
+          username: ${{ secrets.GATEWAY_USERNAME }}
+          password: ${{ secrets.GATEWAY_PASSWORD }}
+          port: 22
+          script: |
+            echo "Restarting openclaw..."
+            sudo systemctl restart openclaw
+            echo "Restart complete!"
